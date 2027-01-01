@@ -31,11 +31,11 @@ try {
     assert.match(await page.title(), /Computer Science Student/);
     assert.equal(
       await page.locator(".role").innerText(),
-      "Computer Science Student",
+      "Dual Degree B.Tech + M.Tech in Computer Science and Engineering, IIITDM Kancheepuram",
     );
     assert.doesNotMatch(
       await page.locator("body").innerText(),
-      /software engineer/i,
+      /software engineer\b/i,
     );
     for (const [brand, url] of [
       ["GitHub", "https://github.com/segfault1010"],

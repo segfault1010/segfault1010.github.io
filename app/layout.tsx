@@ -71,6 +71,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               Back to top <ArrowUp size={16} />
             </a>
           </div>
+          <p className="copyright">&copy; 2027 Dharmendra R</p>
         </footer>
       </body>
     </html>

@@ -40,16 +40,16 @@ export function draw(el: HTMLCanvasElement, running: { current: boolean }) {
     parent.add(mesh);
     return mesh;
   }
-  const shell = "#c6baff",
-    shade = "#8477b1",
-    dark = "#27203e",
-    violet = "#8751f7";
+  const shell = "#b9c4ff",
+    shade = "#6e7ab8",
+    dark = "#1f2342",
+    violet = "#6366f1";
   const pc = new THREE.Group();
   pc.position.set(-0.12, -1.29, -0.65);
   desk.add(pc);
   box(pc, 0, 0.12, 0, 2.21, 0.24, 1.86, 0.07, shade);
   box(pc, 0, 0.235, 0, 2.24, 0.09, 1.91, 0.04, dark);
-  box(pc, 0, 1.55, -0.21, 2.36, 2.61, 1.66, 0.18, "#a898dc");
+  box(pc, 0, 1.55, -0.21, 2.36, 2.61, 1.66, 0.18, "#929ee0");
   box(pc, 0, 1.55, 0.59, 2.38, 2.63, 0.11, 0.05, dark);
   box(pc, 0, 1.55, 0.84, 2.45, 2.68, 0.5, 0.14, shell);
   // Recessed display and shadow lip
@@ -68,18 +68,34 @@ export function draw(el: HTMLCanvasElement, running: { current: boolean }) {
   );
   screen.position.set(0, 1.82, 1.256);
   pc.add(screen);
-  let blink: boolean | undefined;
-  function face(closed: boolean) {
-    if (blink === closed) return;
-    blink = closed;
+  const screenLines = [
+    "> Dharmendra R",
+    "> IIITDM Kancheepuram",
+    "> Dual Degree (B.Tech+M.Tech)",
+    "> Computer Science & Engg.",
+  ];
+  const fullTyped = screenLines.join("\n");
+  let lastScreenKey = "";
+  function drawBackdrop() {
     const bg = ctx.createRadialGradient(240, 170, 10, 240, 170, 270);
-    bg.addColorStop(0, "#392477");
-    bg.addColorStop(1, "#0b0d22");
+    bg.addColorStop(0, "#2b3b96");
+    bg.addColorStop(1, "#0b1029");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, 480, 384);
-    ctx.shadowColor = "#ae81ff";
+  }
+  function drawScanlines() {
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#03051f30";
+    for (let y = 0; y < 384; y += 5) ctx.fillRect(0, y, 480, 2);
+  }
+  function face(closed: boolean) {
+    const key = closed ? "face:closed" : "face:open";
+    if (lastScreenKey === key) return;
+    lastScreenKey = key;
+    drawBackdrop();
+    ctx.shadowColor = "#7c96ff";
     ctx.shadowBlur = 26;
-    ctx.fillStyle = "#e2d4ff";
+    ctx.fillStyle = "#dce6ff";
     for (const x of [158, 292])
       ctx.fillRect(x, closed ? 168 : 122, 30, closed ? 12 : 58);
     for (const [x, y, w] of [
@@ -93,10 +109,54 @@ export function draw(el: HTMLCanvasElement, running: { current: boolean }) {
     ctx.fillStyle = "#ff97d5";
     ctx.fillRect(108, 201, 44, 13);
     ctx.fillRect(328, 201, 44, 13);
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = "#03051f30";
-    for (let y = 0; y < 384; y += 5) ctx.fillRect(0, y, 480, 2);
+    drawScanlines();
     texture.needsUpdate = true;
+  }
+  function drawTerminal(chars: number, cursorOn: boolean) {
+    const key = `term:${chars}:${cursorOn ? 1 : 0}`;
+    if (lastScreenKey === key) return;
+    lastScreenKey = key;
+    drawBackdrop();
+    ctx.shadowColor = "#7c96ff";
+    ctx.shadowBlur = 12;
+    ctx.font = '600 22px "IBM Plex Mono", monospace';
+    ctx.textBaseline = "top";
+    const slice = fullTyped.slice(0, chars);
+    const lines = slice.split("\n");
+    const startY = 82;
+    const lineH = 54;
+    lines.forEach((line, idx) => {
+      const y = startY + idx * lineH;
+      if (line.startsWith(">")) {
+        ctx.fillStyle = "#83ffce";
+        ctx.fillText(">", 34, y);
+        ctx.fillStyle = "#e4ecff";
+        ctx.fillText(line.slice(1), 50, y);
+      } else {
+        ctx.fillStyle = "#e4ecff";
+        ctx.fillText(line, 34, y);
+      }
+      if (idx === lines.length - 1 && cursorOn) {
+        const w = ctx.measureText(line).width;
+        ctx.fillStyle = "#83ffce";
+        ctx.fillRect(38 + w, y + 2, 13, 24);
+      }
+    });
+    drawScanlines();
+    texture.needsUpdate = true;
+  }
+  function updateScreen(t: number) {
+    const cycle = t % 13.5;
+    if (cycle < 5) {
+      const blinking =
+        (cycle > 1.75 && cycle < 1.97) || (cycle > 3.85 && cycle < 4.07);
+      face(blinking);
+    } else {
+      const elapsed = cycle - 5;
+      const chars = Math.min(fullTyped.length, Math.floor(elapsed * 18));
+      const cursorOn = Math.floor(elapsed * 2.4) % 2 === 0;
+      drawTerminal(chars, cursorOn);
+    }
   }
   // Disk drive, status LED, side vents and raised badge
   box(pc, 0.45, 0.65, 1.09, 1.06, 0.115, 0.04, 0.02, shade);
@@ -138,8 +198,8 @@ export function draw(el: HTMLCanvasElement, running: { current: boolean }) {
         len === 6 || (row === 0 && i === 0)
           ? violet
           : len === 2
-            ? "#b9a4fa"
-            : "#e5e2ff";
+            ? "#8fa5ff"
+            : "#e4ebff";
       box(
         keyboard,
         left + len * 0.1,
@@ -200,7 +260,7 @@ export function draw(el: HTMLCanvasElement, running: { current: boolean }) {
     plane.position.set(x, -1.33, z);
     desk.add(plane);
   }
-  scene.add(new THREE.HemisphereLight(0xfff4ff, 0x8055fe, 1.4));
+  scene.add(new THREE.HemisphereLight(0xf0f6ff, 0x5c68ff, 1.4));
   function light(
     color: number,
     power: number,
@@ -212,9 +272,9 @@ export function draw(el: HTMLCanvasElement, running: { current: boolean }) {
     lamp.position.set(x, y, z);
     scene.add(lamp);
   }
-  light(0xfff5fb, 2.05, -4, 6, 4);
-  light(0x8b65ff, 2.25, 4, 1, -4);
-  light(0x79cdff, 2, -5, 3, -5);
+  light(0xf4f7ff, 2.05, -4, 6, 4);
+  light(0x7c5cff, 2.15, 4, 1, -4);
+  light(0x4ea8ff, 2.3, -5, 3, -5);
   let time = 0,
     last = 0,
     id = 0,
@@ -257,7 +317,7 @@ export function draw(el: HTMLCanvasElement, running: { current: boolean }) {
     desk.rotation.set(0.33 + ry, -0.51 + rx + Math.sin(time * 0.77) * 0.065, 0);
     desk.position.x = 0.18;
     desk.position.y = Math.sin(time * 1.4) * 0.044;
-    face(time % 4.2 > 4.03);
+    updateScreen(time);
     renderer.render(scene, camera);
   }
   resize();

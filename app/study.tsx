@@ -1,4 +1,5 @@
 import { projects } from "./projects";
+import ProjectPreview from "./preview";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 export default function Study({
   slug,
@@ -37,6 +38,12 @@ export default function Study({
           </div>
         </div>
       </div>
+      <ProjectPreview
+        slug={slug}
+        name={p.name}
+        demo={p.demo}
+        embeddable={slug === "pagepilot"}
+      />
       <div className="story">
         <h2>{p.question}</h2>
         <p>{p.problem}</p>

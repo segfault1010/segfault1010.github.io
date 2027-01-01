@@ -13,6 +13,7 @@ export default function Navigation() {
     <nav className="flex">
       <a href={home + "#work"}>Work</a>
       <a href={home + "#about"}>About</a>
+      <a href={home + "#education"}>Education</a>
       <a href="#contact">Contact</a>
     </nav>
   );
