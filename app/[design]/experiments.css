@@ -1,0 +1,691 @@
+.preview-links {
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.scene[data-model="orbit"] {
+  --still: url("/orbit.webp");
+}
+.scene[data-model="silicon"] {
+  --still: url("/silicon.webp");
+}
+.scene[data-model="arcade"] {
+  --still: url("/arcade.webp");
+}
+.scene[data-model].poster:before {
+  background-image: var(--still, url("/computer.webp"));
+}
+body:has(.orbit-preview) {
+  --bg: #030716;
+  --ink: #f4f8ff;
+  --accent: #90caff;
+  --line: #233653;
+  --sub: #afc3df;
+  &::before {
+    height: 1100px;
+    background:
+      radial-gradient(1px 1px at 25% 45%, white, transparent) 0 0/123px 147px,
+      radial-gradient(1px 1px at 75% 25%, #88c9ff, transparent) 0 0/83px 95px,
+      radial-gradient(1.4px 1.4px at 81% 83%, #f9f9ff, transparent) 0 0/201px
+        213px,
+      radial-gradient(ellipse at 48% 53%, #1849a444, transparent 54%);
+    mask-image: linear-gradient(transparent, #000 14%, #000 75%, transparent);
+  }
+  header {
+    border: 0;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 36px 0 24px;
+    isolation: isolate;
+  }
+  .intro {
+    text-align: center;
+  }
+  .campus,
+  .actions {
+    justify-content: center;
+  }
+  .campus {
+    color: #b6dfff;
+    letter-spacing: 0.16em;
+  }
+  .campus:before {
+    display: none;
+  }
+  .campus span {
+    color: #76bcff;
+  }
+  h1 {
+    font:
+      500 clamp(68px, 8.2vw, 132px)/1 "Space Grotesk",
+      sans-serif;
+    letter-spacing: -0.085em;
+    margin: 16px auto;
+  }
+  h1 span {
+    display: none;
+  }
+  .role {
+    font-size: clamp(19px, 1.6vw, 25px);
+    font-weight: 500;
+    color: #c8e2ff;
+    letter-spacing: -0.015em;
+  }
+  .pitch {
+    max-width: 590px;
+    margin: 12px auto 22px;
+    font-size: 16px;
+    text-wrap: balance;
+  }
+  .btn {
+    border-radius: 100px;
+    font-size: 14px;
+    border-color: #99c9ff52;
+  }
+  .primary {
+    background: #e2efff;
+    box-shadow: 0 0 34px #448dff47;
+  }
+  .scene {
+    position: relative;
+    inset: auto;
+    width: min(100%, 970px);
+    height: clamp(350px, 30vw, 460px);
+    margin: -22px 0 0;
+    background: radial-gradient(ellipse closest-side, #155ae85c, transparent);
+  }
+  .scene button {
+    right: 0;
+    bottom: 22px;
+  }
+  .coordinates {
+    position: absolute;
+    bottom: 49px;
+    left: 0;
+    color: #8ca6c9;
+    font:
+      11px "IBM Plex Mono",
+      monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+  }
+  #work > .grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+  }
+  #work h2 {
+    text-align: center;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .card {
+    padding: 20px;
+    min-width: 0;
+  }
+  .card .art {
+    position: relative;
+    inset: auto;
+    height: 145px;
+    background-size: auto 108%;
+    background-position: 90% center;
+    mask-image: none;
+    order: -1;
+  }
+  .card .mark {
+    display: none;
+  }
+  .card h3 {
+    font-size: 21px;
+    line-height: 1.2;
+  }
+  .card p {
+    max-width: none;
+    font-size: 14px;
+    margin: 14px 0 20px;
+    min-height: 0;
+  }
+  .card .tags span {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  @media (max-width: 1090px) {
+    #work > .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .card .art {
+      background-position: 65% center;
+    }
+  }
+  @media (max-width: 767px) {
+    h1 {
+      font-size: 12.3vw;
+    }
+    .campus {
+      letter-spacing: 0.06em;
+    }
+    .hero {
+      padding: 42px 0 15px;
+    }
+    .scene {
+      width: 110%;
+      height: 61vw;
+      margin: 0 -5% 12px;
+    }
+    .scene button {
+      bottom: 0;
+      right: 4%;
+    }
+    .coordinates {
+      font-size: 9px;
+      bottom: 36px;
+    }
+    .pitch {
+      font-size: 15px;
+    }
+    .card .art {
+      background-position: 78% center;
+    }
+  }
+  @media (max-width: 575px) {
+    #work > .grid {
+      grid-template-columns: 1fr;
+    }
+    .card .art {
+      background-position: 65% center;
+    }
+  }
+}
+body:has(.silicon-preview) {
+  --bg: #101011;
+  --ink: #f5f2f0;
+  --sub: #b7b6b6;
+  --accent: #ff7841;
+  --line: #383635;
+  --mono: "IBM Plex Mono", monospace;
+  &::before {
+    display: none;
+  }
+  .wrap {
+    width: min(91%, 1360px);
+  }
+  header {
+    height: 80px;
+    border-color: var(--line);
+  }
+  nav,
+  .btn,
+  .campus,
+  .tags span,
+  .role,
+  .chip-label,
+  .label,
+  .sub {
+    font-family: var(--mono);
+  }
+  .btn {
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .primary:hover {
+    background: #ff9b69;
+  }
+  nav {
+    font-size: 13px;
+    gap: 26px;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 0;
+    gap: 16px;
+  }
+  .intro {
+    background: #1c1c1e;
+    border: 1px solid var(--line);
+    padding: clamp(20px, 2vw, 32px);
+    border-radius: 9px;
+  }
+  .campus {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    gap: 6px;
+  }
+  .campus:before {
+    background: #ff7833;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .campus span {
+    color: var(--accent);
+  }
+  h1 {
+    font-size: clamp(40px, 4.2vw, 66px);
+    letter-spacing: -0.065em;
+    margin: 16px 0 8px;
+  }
+  .role {
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+  .pitch {
+    font-size: 15px;
+    margin: 14px 0 22px;
+  }
+  .actions {
+    gap: 10px;
+  }
+  .actions .btn {
+    padding: 0 14px;
+    height: 42px;
+  }
+  .scene {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(340px, 42vh, 510px);
+    margin: 0;
+    overflow: hidden;
+    border-radius: 9px;
+    border: 1px solid #424245;
+    background:
+      linear-gradient(90deg, #fff1 1px, transparent 1px) center/32px 32px,
+      linear-gradient(#fff1 1px, transparent 1px) center/32px 32px,
+      radial-gradient(ellipse at center, #462313, #19191a 67%);
+  }
+  .chip-label {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    font-size: 10px;
+    letter-spacing: 0.07em;
+    color: #ccc;
+  }
+  .scene button {
+    bottom: 10px;
+    right: 12px;
+  }
+  .blockSection {
+    border: 0;
+    padding: 0 0 40px;
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    font-size: 28px;
+    gap: 14px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+  h2 span {
+    display: none;
+  }
+  h2:before {
+    content: "01 /";
+    font: 500 15px var(--mono);
+    color: var(--accent);
+  }
+  #about h2:before {
+    content: "02 /";
+  }
+  footer h2:before {
+    content: "03 /";
+  }
+  h2:after {
+    content: "";
+    flex: 1;
+    border-top: 1px dashed #434344;
+  }
+  #work {
+    padding-top: 0;
+  }
+  #work > .grid,
+  #about > .grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .card {
+    border-radius: 9px;
+    padding: 24px;
+    background-color: #19191a;
+  }
+  .card p {
+    margin: 13px 0 18px;
+    min-height: 0;
+    max-width: 57%;
+    font-size: 15px;
+  }
+  .card .art {
+    background-size: auto 106%;
+    background-position: right -16px center;
+    mask-image: linear-gradient(90deg, transparent 55%, black 74%);
+  }
+  .tags span {
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .row {
+    grid-template-columns: 24px 1fr 25px;
+    gap: 6px 14px;
+  }
+  .row p {
+    grid-area: 2/2/3/4;
+    font-size: 14px;
+  }
+  .row svg:last-child {
+    grid-area: 1/3;
+  }
+  @media (min-width: 901px) {
+    .silicon-preview > .wrap:first-child {
+      display: grid;
+      grid-template-columns: 40% 1fr;
+      gap: 0 28px;
+      align-items: start;
+      padding-top: 28px;
+    }
+    .hero {
+      position: sticky;
+      top: 18px;
+      grid-row: 1/3;
+    }
+    #work,
+    #about {
+      grid-column: 2;
+    }
+    #work h2 {
+      margin: 0 0 21px;
+    }
+    .card .art {
+      background-position: right 1vw center;
+    }
+  }
+  @media (max-width: 900px) {
+    .hero {
+      margin: 22px 0 40px;
+    }
+    header {
+      height: auto;
+      min-height: 78px;
+    }
+    .card .art {
+      background-size: 73% auto;
+      background-position: 146% center;
+    }
+  }
+  @media (max-width: 580px) {
+    header {
+      height: 100px;
+    }
+    .campus {
+      font-size: 9px;
+    }
+    .intro {
+      padding: 17px;
+    }
+    .actions .btn:not(.small) {
+      font-size: 12px;
+      gap: 6px;
+      padding: 0 9px;
+    }
+    .card {
+      padding: 17px;
+    }
+    .card p {
+      font-size: 14px;
+      max-width: 64%;
+    }
+    .scene {
+      height: 84vw;
+    }
+    h1 {
+      font-size: 10vw;
+    }
+  }
+}
+body:has(.arcade-preview) {
+  color-scheme: light;
+  --bg: #fff9e9;
+  --ink: #20182f;
+  --line: #211831;
+  --accent: #8233af;
+  --sub: #473a53;
+  --display: "Archivo Black", sans-serif;
+  &::before {
+    display: none;
+  }
+  .logo,
+  h1,
+  h2,
+  h3 {
+    font-family: var(--display);
+    font-weight: 400;
+  }
+  header {
+    border: 0;
+  }
+  nav,
+  .profiles a:not(.btn),
+  .social {
+    color: var(--ink);
+  }
+  .btn {
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px var(--ink);
+    background: var(--bg);
+    border-radius: 12px;
+  }
+  .primary,
+  .small {
+    background: #ffdd61;
+  }
+  .btn:hover {
+    background: #ff96bc;
+    color: var(--ink);
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px var(--ink);
+  }
+  .hero {
+    padding: 5%;
+    min-height: 570px;
+    border: 3px solid var(--ink);
+    border-radius: 34px;
+    box-shadow: 7px 7px var(--ink);
+    margin: 12px 0 62px;
+    background:
+      linear-gradient(90deg, #fff3 2px, transparent 2px) center/52px 52px,
+      linear-gradient(#fff3 2px, transparent 2px) center/52px 52px,
+      #89d8fa;
+  }
+  .intro {
+    width: 60%;
+    container-type: inline-size;
+  }
+  h1 {
+    font-size: 13.55cqw;
+    white-space: nowrap;
+    line-height: 0.94;
+    letter-spacing: -0.085em;
+    text-shadow: 3px 4px #fff5da;
+  }
+  h1 span {
+    color: #ff4981;
+  }
+  .campus {
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .campus:before {
+    display: none;
+  }
+  .campus span {
+    color: var(--ink);
+  }
+  .role {
+    font-size: clamp(20px, 2vw, 27px);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .pitch {
+    max-width: 410px;
+    color: var(--ink);
+    font-size: 17px;
+  }
+  .scene {
+    right: 2%;
+    top: 2%;
+    height: 96%;
+    width: 43%;
+    background: radial-gradient(ellipse closest-side, #7464b2aa, transparent);
+  }
+  .scene canvas,
+  .scene.poster:before {
+    filter: drop-shadow(12px 20px 1px #4438714f);
+  }
+  .scene button {
+    bottom: 4%;
+    right: 3%;
+    color: var(--ink);
+    background: var(--bg);
+    border: 2px solid var(--ink);
+  }
+  .sticker {
+    display: grid;
+    position: absolute;
+    place-items: center;
+    text-align: center;
+    font: 400 20px/1 var(--display);
+    background: #ffee64;
+    border-radius: 100%;
+    width: 105px;
+    height: 105px;
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px var(--ink);
+    right: 3%;
+    top: 8%;
+    transform: rotate(16deg);
+    pointer-events: none;
+  }
+  .blockSection {
+    border-top: 0;
+    padding-top: 10px;
+  }
+  .card {
+    --accent: var(--ink);
+    background: #ddd1ff;
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    box-shadow: 4px 5px var(--ink);
+  }
+  .auctionhub {
+    background: #ffc895;
+  }
+  .pagepilot {
+    background: #a0eacc;
+  }
+  .civiclens {
+    background: #bedbff;
+  }
+  .card:hover {
+    color: var(--ink);
+    box-shadow: 7px 9px var(--ink);
+  }
+  .mark {
+    display: none;
+  }
+  .card .ml-auto {
+    border: 2px solid var(--ink);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .card p {
+    color: var(--ink);
+    max-width: 56%;
+  }
+  .tags span {
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--ink);
+  }
+  .art {
+    background-size: 55% auto;
+    background-position: 106% center;
+  }
+  @media (max-width: 1050px) {
+    .hero {
+      min-height: 480px;
+    }
+    .sticker {
+      width: 76px;
+      height: 76px;
+      font-size: 15px;
+    }
+    .pitch {
+      max-width: 340px;
+    }
+    .art {
+      background-position: 128% center;
+      background-size: 67% auto;
+    }
+  }
+  @media (max-width: 767px) {
+    .hero {
+      padding: 28px 6% 10px;
+      box-shadow: 4px 5px var(--ink);
+      border-radius: 22px;
+    }
+    .intro {
+      width: 100%;
+    }
+    h1 {
+      font-size: 13.55cqw;
+    }
+    .role {
+      font-size: 5vw;
+    }
+    .campus {
+      font-size: clamp(8px, 2.35vw, 11px);
+    }
+    .pitch {
+      max-width: none;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+    .scene {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: min(86vw, 350px);
+      margin: 18px auto 0;
+    }
+    .sticker {
+      top: auto;
+      bottom: min(64vw, 260px);
+      right: 4%;
+      font-size: 13px;
+      width: 66px;
+      height: 66px;
+    }
+    .actions .btn:not(.small) {
+      padding: 0 11px;
+      font-size: 13px;
+      gap: 6px;
+    }
+    h2 {
+      font-size: clamp(25px, 7vw, 42px);
+    }
+  }
+  @media (max-width: 370px) {
+    .actions .btn:not(.small) {
+      font-size: 11px;
+      padding: 0 7px;
+    }
+    .card h3 {
+      font-size: 19px;
+    }
+  }
+}

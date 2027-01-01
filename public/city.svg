@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 310">
+<defs>
+<radialGradient id="halo"><stop stop-color="#2783ff" stop-opacity=".65"/><stop offset="1" stop-color="#2777ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="pin" x2=".85" y2=".9"><stop stop-color="#cbebff"/><stop offset=".4" stop-color="#559eff"/><stop offset="1" stop-color="#134cea"/></linearGradient>
+<pattern id="grid" width="34" height="25" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="30" height="21" rx="3" fill="#163f84" stroke="#2677bd"/></pattern>
+</defs>
+<circle cx="257" cy="152" r="156" fill="url(#halo)"/>
+<g fill="none" stroke="#68c6ff" opacity=".34"><ellipse cx="259" cy="199" rx="113" ry="57" stroke-dasharray="3 6"/><ellipse cx="259" cy="199" rx="135" ry="71"/></g>
+<g transform="matrix(.82 .42 -.82 .42 258 192)">
+<rect x="-81" y="-81" width="170" height="170" rx="9" fill="#173575" stroke="#428aff"/>
+<rect x="-90" y="-90" width="170" height="170" rx="9" fill="url(#grid)" stroke="#7ac1ff" stroke-width="2"/>
+<path d="M-90 -25H34V80M-34 -90V50H80" fill="none" stroke="#629fec" stroke-width="4"/>
+<circle r="28" fill="#5699ff" stroke="#a9e6ff" stroke-width="3"/>
+</g>
+<path id="pinShape" d="M258 185C244 162 201 124 201 90a57 57 0 0 1 114 0c0 34-43 72-57 95Z" fill="url(#pin)" stroke="#93d4ff" stroke-width="2"/>
+<circle cx="258" cy="91" r="25" fill="#092765" stroke="#a4deff" stroke-width="3"/>
+<circle cx="258" cy="91" r="14" fill="#3164cc"/>
+</svg>

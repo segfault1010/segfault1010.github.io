@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 310">
+<defs>
+<radialGradient id="halo"><stop stop-color="#00efcc" stop-opacity=".5"/><stop offset="1" stop-color="#00a28c" stop-opacity="0"/></radialGradient>
+<linearGradient id="card" x2=".8" y2="1"><stop stop-color="#27dbca"/><stop offset=".37" stop-color="#126e77"/><stop offset="1" stop-color="#091c32"/></linearGradient>
+<linearGradient id="light"><stop stop-color="#99fff6"/><stop offset="1" stop-color="#00a189"/></linearGradient>
+<g id="window"><rect width="152" height="177" rx="15" fill="url(#card)" stroke="url(#light)" stroke-width="2"/><path d="M0 27H152" stroke="#99fff6"/><path d="M13 14h33" stroke="#bffff7" stroke-width="6" stroke-dasharray="6 6"/></g>
+</defs>
+<circle cx="254" cy="150" r="155" fill="url(#halo)"/>
+<g fill="none" stroke="#58ffe4" opacity=".25"><circle cx="255" cy="151" r="120" stroke-dasharray="3 5"/><circle cx="255" cy="151" r="133"/></g>
+<g transform="translate(193 52) skewY(-12)">
+<use href="#window" x="10" y="10" opacity=".6"/><use href="#window" x="5" y="5"/><use href="#window"/>
+<path d="M20 55H98M20 72H75M20 89H114" stroke="#89ede1" stroke-width="7" stroke-linecap="round"/>
+<rect x="16" y="111" width="61" height="41" rx="5" fill="#3bc3ae"/>
+<path d="M85 119h46m-46 13h38m-38 13h29" stroke="#96fff0" stroke-width="5"/>
+</g>
+<g stroke="url(#light)" stroke-linecap="round"><path d="M254 210l41 42" stroke-width="16"/><circle cx="222" cy="177" r="49" stroke-width="8" fill="#072d3bea"/><path d="M199 178l16 15 28-31" fill="none" stroke="#abfff5" stroke-width="8"/></g></svg>
