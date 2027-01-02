@@ -26,18 +26,18 @@ try {
   });
   await page.goto("http://127.0.0.1:4173/");
   await page.locator(".scene button").waitFor();
-  for (const theme of ["light", "dark"]) {
+  for (const theme of ["dark", "light"]) {
     assert.equal(await mode(), theme);
-    for (const width of [1440, 960, 768, 590, 390, 320]) {
+    for (const width of [2560, 1920, 1440, 1024, 768, 590, 390, 320]) {
       await page.setViewportSize({
         width,
-        height: width === 1440 ? 1450 : 1000,
+        height: width >= 1440 ? 1200 : 1000,
       });
-      await page.waitForTimeout(210);
+      await page.waitForTimeout(180);
       await fits();
       await page.screenshot({ path: "/tmp/shell" + theme + width + ".png" });
     }
-    if (theme === "light") {
+    if (theme === "dark") {
       await toggle.click();
       await page.reload();
       await page.locator(".scene button").waitFor();
@@ -51,7 +51,7 @@ try {
   await type("help");
   assert.match(await page.getByRole("status").innerText(), /projects/);
   await type("theme");
-  assert.equal(await mode(), "light");
+  assert.equal(await mode(), "dark");
   await type("whoami");
   assert.match(await page.getByRole("status").innerText(), /IIITDM/);
   await type("clear");
@@ -64,9 +64,9 @@ try {
   for (const slug of ["repomind", "auctionhub", "pagepilot", "civiclens"]) {
     await page.waitForURL("**/projects/" + slug + "/");
     await fits();
-    assert.equal(await mode(), "light");
-    await toggle.click();
     assert.equal(await mode(), "dark");
+    await toggle.click();
+    assert.equal(await mode(), "light");
     await toggle.click();
     if (slug !== "civiclens") await page.locator(".next").click();
   }

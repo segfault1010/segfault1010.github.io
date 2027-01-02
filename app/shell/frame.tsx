@@ -10,7 +10,7 @@ export default function ShellFrame({
     <div className="shell-preview">
       <script
         dangerouslySetInnerHTML={{
-          __html: `try{const theme=localStorage.getItem("dr-shell-mode");if(theme==="dark"||theme==="light")document.documentElement.dataset.shellMode=theme}catch{}`,
+          __html: `try{const theme=localStorage.getItem("dr-shell-mode");document.documentElement.dataset.shellMode=theme==="light"?"light":"dark"}catch{document.documentElement.dataset.shellMode="dark"}`,
         }}
       />
       {children}

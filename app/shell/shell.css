@@ -1,16 +1,16 @@
 body:has(.shell-preview) {
-  color-scheme: light;
-  --bg: #faf6ec;
-  --ink: #25211f;
-  --accent: #b44324;
-  --sub: #5f5854;
-  --line: #d7cfc3;
-  --sun: #fa915f;
-  --dot: #74391825;
+  color-scheme: dark;
+  --bg: #0b0b11;
+  --ink: #f7f4ff;
+  --accent: #8fa2ff;
+  --sub: #c0bbce;
+  --line: #34313f;
+  --sun: #5c7cfa;
+  --dot: #7c96f82b;
   --mono: "IBM Plex Mono", monospace;
-  --surface: #fffdf7;
-  --moon-show: block;
-  --sun-show: none;
+  --surface: #191622;
+  --moon-show: none;
+  --sun-show: block;
   &::before {
     background: radial-gradient(var(--dot) 0.75px, transparent 1px) center/16px
       16px;
@@ -62,24 +62,24 @@ body:has(.shell-preview) {
     color: var(--bg);
   }
   .hero {
-    min-height: clamp(490px, 40vw, 590px);
+    min-height: clamp(500px, 40vw, 650px);
     padding: 18px 0;
   }
   .hero:before {
     content: "";
     position: absolute;
     right: 4%;
-    width: 36%;
+    width: min(36%, 460px);
     aspect-ratio: 1;
     border-radius: 50%;
     background:
-      repeating-linear-gradient(transparent 0 3px, #ffffff20 3px 4px),
-      linear-gradient(165deg, var(--sun) 25%, transparent 97%);
+      repeating-linear-gradient(transparent 0 3px, #ffffff18 3px 4px),
+      linear-gradient(165deg, #4f86f7 15%, #8b5cf6 65%, transparent 98%);
   }
   .scene {
     background: none;
     inset: 4% -1% auto auto;
-    width: 47%;
+    width: min(47%, 580px);
     height: 92%;
   }
   .scene button {
@@ -118,7 +118,7 @@ body:has(.shell-preview) {
       italic clamp(19px, 1.75vw, 24px)/1.35 Georgia,
       serif;
     letter-spacing: -0.02em;
-    max-width: 480px;
+    max-width: clamp(440px, 36vw, 560px);
   }
   .pitch {
     margin: 18px 0 26px;
@@ -158,13 +158,13 @@ body:has(.shell-preview) {
   }
   .terminal {
     border-radius: 15px;
-    background: #211f25;
+    background: #141624;
     color: #f1ebe4;
     font: 500 14px/1.65 var(--mono);
     padding: 15px 22px;
     box-shadow: 0 5px 15px #18062912;
     border: 1px solid #ffffff20;
-    --prompt: #ffab82;
+    --prompt: #99b4ff;
   }
   .terminal form,
   .terminal label,
@@ -269,6 +269,9 @@ body:has(.shell-preview) {
     .hero {
       min-height: 450px;
     }
+    .role {
+      max-width: 340px;
+    }
   }
   @media (max-width: 767px) {
     .themeSwitch {
@@ -294,7 +297,7 @@ body:has(.shell-preview) {
       height: min(86vw, 425px);
     }
     h1 {
-      font-size: 12.5vw;
+      font-size: clamp(36px, 10.6vw, 62px);
     }
     .role {
       font-size: clamp(18px, 4.8vw, 22px);
@@ -367,29 +370,27 @@ body:has(.shell-preview) {
     }
   }
 }
-html[data-shell-mode="dark"] body:has(.shell-preview) {
-  color-scheme: dark;
-  --bg: #0b0b11;
-  --ink: #f7f4ff;
-  --accent: #8fa2ff;
-  --sub: #c0bbce;
-  --line: #34313f;
-  --surface: #191622;
-  --sun: #5c7cfa;
-  --dot: #7c96f82b;
-  --moon-show: none;
-  --sun-show: block;
+html[data-shell-mode="light"] body:has(.shell-preview) {
+  color-scheme: light;
+  --bg: #faf6ec;
+  --ink: #25211f;
+  --accent: #b44324;
+  --sub: #5f5854;
+  --line: #d7cfc3;
+  --surface: #fffdf7;
+  --sun: #fa915f;
+  --dot: #74391825;
+  --moon-show: block;
+  --sun-show: none;
   .hero:before {
     background:
-      repeating-linear-gradient(transparent 0 3px, #ffffff18 3px 4px),
-      linear-gradient(165deg, #4f86f7 15%, #8b5cf6 65%, transparent 98%);
+      repeating-linear-gradient(transparent 0 3px, #ffffff20 3px 4px),
+      linear-gradient(165deg, var(--sun) 25%, transparent 97%);
   }
   .terminal {
-    background: #141624;
-    --prompt: #99b4ff;
+    background: #211f25;
+    --prompt: #ffab82;
   }
-}
-html:not([data-shell-mode="dark"]) body:has(.shell-preview) {
   .openBadge {
     color: #0f766e;
     background: #0d948814;
